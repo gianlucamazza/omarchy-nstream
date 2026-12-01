@@ -297,14 +297,9 @@ def main(argv: list[str]) -> int:
         delta = bounded(rest[0], -3600, 3600)
         if delta is None:
             return fail(cmd, "salto non valido")
-        status = run(["--status"], CONTROL_TIMEOUT)
-        if not status.get("ok"):
-            return fail(cmd, message_of(status))
-        target = max(0.0, number(status.get("position")) + delta)
-        duration = number(status.get("duration"))
-        if duration > 0:
-            target = min(target, max(0.0, duration - 5))
-        return cmd_action(cmd, ["--seek", str(int(target))])
+        # nstream resolves the jump where the position is known (one command, no
+        # status-then-seek race) and keeps it off the very end.
+        return cmd_action(cmd, ["--seek-by", str(int(delta))])
     if cmd == "volume" and len(rest) == 1:
         pct = bounded(rest[0], 0, 100)
         if pct is None:

@@ -19,7 +19,7 @@ With a core advertising the `transfer` capability, the current-player area also 
 **Move to this computer** or **Move to TV**. These move the active film at its live
 position and stop the source only after destination verification. They work without
 history, require an available destination and transferable session metadata, and stay
-disabled for legacy/mirror sessions. Transfer requires nstream 1.48.0 or newer.
+disabled for legacy/mirror sessions.
 The continue-watching target buttons resume saved history independently.
 
 The bar icon lights up while a cast is live. Everything else stays in nstream itself; the
@@ -29,7 +29,7 @@ repeated activation focuses the existing window instead of creating another sess
 ## Requirements
 
 - Omarchy with shell plugin support
-- nstream 1.47.0 or newer with desktop protocol v1 (`--json --watch` and
+- nstream 1.49.1 or newer with desktop protocol v1 (`--json --watch` and
   `--session-id`), on `PATH` or in `~/.local/bin`.
 - `catt` for casting (`uv tool install catt`), `mpv` for local playback
 
@@ -38,7 +38,7 @@ repeated activation focuses the existing window instead of creating another sess
 Install nstream, then add this plugin:
 
 ```sh
-uv tool install 'nstream>=1.47.0'
+uv tool install 'nstream>=1.49.1'
 omarchy plugin add https://github.com/gianlucamazza/omarchy-nstream.git --enable
 ```
 
@@ -119,4 +119,4 @@ QML action coverage runs the actual Open button binding and panel action functio
 Qt Quick Test with desktop services substituted. It covers idle/no-session use, concurrent
 cast controls, repeat clicks and activation errors. It requires Qt's `qmltestrunner` (Qt 6
 Declarative tools and QtTest/QtQuick QML modules), not Omarchy or Quickshell. CI requires
-these tests and the history/watch contracts against nstream 1.48.0 from PyPI.
+these tests and the history/watch contracts against nstream 1.49.1 from PyPI.

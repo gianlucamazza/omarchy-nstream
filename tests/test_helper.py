@@ -175,11 +175,12 @@ class ControlTest(unittest.TestCase):
         out, _ = call("status", results=[{"ok": True, "player_state": "IDLE"}])
         self.assertEqual(out["volume"], -1)
 
-    def test_relative_seek_clamps_to_duration(self):
-        _, calls = call("seek", "30", results=[{"ok": True, "position": 90, "duration": 100}])
-        self.assertEqual(calls, [["--status"], ["--seek", "95"]])
-        _, calls = call("seek", "-30", results=[{"ok": True, "position": 10, "duration": 100}])
-        self.assertEqual(calls[-1], ["--seek", "0"])
+    def test_relative_seek_is_one_nstream_command(self):
+        # One command: nstream owns the position, the clamp and the end margin.
+        _, calls = call("seek", "30", results=[{"ok": True}])
+        self.assertEqual(calls, [["--seek-by", "30"]])
+        _, calls = call("seek", "-30", results=[{"ok": True}])
+        self.assertEqual(calls, [["--seek-by", "-30"]])
 
     def test_rejects_out_of_range_values(self):
         for argv in (
