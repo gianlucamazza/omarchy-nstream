@@ -114,8 +114,8 @@ class HistoryTest(unittest.TestCase):
             ],
             "cast_session": {"title": "Show", "device": "TV"},
         }
-        with mock.patch.object(helper, "prefer_cast", return_value=True):
-            out, calls = call("history", results=[raw])
+        raw["prefer_cast"] = True  # nstream's own answer: the helper never reads its config
+        out, calls = call("history", results=[raw])
         self.assertEqual(calls, [["--history"]])
         self.assertTrue(out["ok"] and out["preferCast"])
         show, film = out["entries"]

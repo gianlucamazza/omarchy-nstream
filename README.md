@@ -66,7 +66,7 @@ the panel overrides it until the shell restarts.
 with `nstream --json --watch`, whose versioned JSONL snapshots combine cast presence,
 continue-watching and timestamped receiver telemetry. Quickshell reads each complete line;
 no shell command interpolation is used. The CLI owns the domain model and protocol;
-the plugin does not read nstream config files for its watch state or contact castbridge.
+the plugin does not read nstream config files or contact castbridge.
 
 The stream declares its API major version and capabilities before controls are enabled.
 It emits a heartbeat every second, reads local presence each tick and refreshes history

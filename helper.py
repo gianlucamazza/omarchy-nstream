@@ -112,16 +112,6 @@ def message_of(data: dict) -> str:
     return text(data.get("error") or "errore", 300)
 
 
-def prefer_cast() -> bool:
-    """`prefer_cast` from nstream's config — read for the default target only."""
-    base = os.environ.get("XDG_CONFIG_HOME") or os.path.expanduser("~/.config")
-    try:
-        with open(os.path.join(base, "nstream", "config.json"), encoding="utf-8") as f:
-            return bool(json.load(f).get("prefer_cast", False))
-    except (OSError, ValueError, AttributeError):
-        return False
-
-
 def cmd_history() -> int:
     data = run(["--history"], CONTROL_TIMEOUT)
     if data.get("error") == "usage":
@@ -158,7 +148,7 @@ def cmd_history() -> int:
             "ok": True,
             "entries": entries,
             "session": session,
-            "preferCast": prefer_cast(),
+            "preferCast": data.get("prefer_cast") is True,
         }
     )
 
